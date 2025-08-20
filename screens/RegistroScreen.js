@@ -37,7 +37,7 @@ export default function RegistroScreen({ tipo = "Entrada" }) {
       const pinFinal = pin.join("");
       setLoading(true);
       try {
-        const url = "http://apichecador.redesdevalor.com/createRegister";
+        const url = "https://apichecador.redesdevalor.com/createRegister";
 
         const response = await fetch(url, {
           method: "POST",
