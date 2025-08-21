@@ -15,7 +15,7 @@ export default function RegistroScreen({ tipo = "Entrada" }) {
 
   const handleChange = (text, index) => {
     if (/^\d$/.test(text)) {
-      const newPin = [...pin];
+      const newPin = [...pin]; 
       newPin[index] = text;
       setPin(newPin);
       if (index < 3) inputRefs.current[index + 1].focus();
@@ -61,7 +61,11 @@ export default function RegistroScreen({ tipo = "Entrada" }) {
         Alert.alert("Error", "No se pudo conectar con el servidor");
         console.error(error);
       } finally {
-        setLoading(false); // <- NUEVO: Finaliza la carga aunque haya error
+        setLoading(false);
+        setPin(["", "", "", ""]);
+        if (inputRefs.current[0]) {
+          inputRefs.current[0].focus();
+        }
       }
     } else {
       Alert.alert("Error", "Por favor ingresa los 4 dígitos del PIN");
